@@ -200,13 +200,13 @@ $$
    \frac{\text{matchStdIntrinsic}(x_i, e_i) = p \qquad M_i = M_{i-1}[x_i \mapsto \text{prim}(p)]}{M_{i-1} \vdash (x_i, e_i) \Rightarrow M_i,\; \text{prim}(p)}
    $$
 
-2. **定义展开（可选）**：
+2. **定义展开与 `foldPure`（可选）**：
 
    $$
    \frac{\varepsilon; M_{i-1} \vdash e_i \leadsto t_i \qquad t_i' = \text{foldPure}(G, t_i) \qquad M_i = M_{i-1}[x_i \mapsto t_i']}{M_{i-1} \vdash (x_i, e_i) \Rightarrow M_i, \; t_i'}
    $$
 
-3. **定义展开（`--no-opt`）**：
+3. **仅定义展开（`--no-opt`）**：
 
    $$
    \frac{\varepsilon; M_{i-1} \vdash e_i \leadsto t_i \qquad M_i = M_{i-1}[x_i \mapsto t_i]}{M_{i-1} \vdash (x_i, e_i) \Rightarrow M_i, \; t_i}
