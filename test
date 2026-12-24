@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+unsigned char arr[30000] = {0};
+int p = 0;
+{ int t = getchar(); arr[p] = t == EOF ? 0 : (unsigned char)t; }
+arr[p] += 2;
+putchar(arr[p]);
+arr[p] += 2;
+putchar(arr[p]);
+arr[p] += 3;
+putchar(arr[p]);
+arr[p] += 3;
+putchar(arr[p]);
+arr[p] += 4;
+putchar(arr[p]);
+arr[p] += 4;
+putchar(arr[p]);
+arr[p] += 7;
+putchar(arr[p]);
+arr[p] += 6;
+putchar(arr[p]);
+if (p + 2 >= 30000) { fprintf(stderr, "Bounds error\n"); exit(1); }
+p += 2;
+if (p < 2) { fprintf(stderr, "Bounds error\n"); exit(1); }
+p -= 2;
+return 0;
+}
