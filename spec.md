@@ -21,7 +21,7 @@ $$
 \xrightarrow{\text{Evaluator (CEK) / Compiler (Codegen)}} \text{Tape} \times \text{IO}
 $$
 
-* **`Preprocessor`**：处理 `:load` 路径去重防环导入与 `:if` / `:else` / `:end` 布尔集合条件过滤，输出展开后的源码文本。
+* **`Preprocessor`**：处理 `@load` 路径去重防环导入与 `@if` / `@else` / `@end` 布尔集合条件过滤，输出展开后的源码文本。
 * **`Lexer`**：将展开后的源码文本切分为 Token 序列。
 * **`Parser`**：将 Token 序列解析为带变量名的表层顶层定义 AST（`Defs`，即 `{ name: string; expr: Expr }`），并在构造 `Def` 时直接将参数列表柯里化折入右值表达式（`name p1 ... pk = body` $\Rightarrow$ `name = \p1 ... pk. body`）。
 * **`Elaborator`**：按源码顺序（先定义后使用）自上而下处理每条顶层定义，维护只存放闭合项的净定义表 $M : \text{Ident} \rightharpoonup \text{Term}(0)$。每条定义执行以下步骤：
@@ -51,8 +51,8 @@ $$
 ```ebnf
 Program    ::= Item+
 Item       ::= Def
-             | ":load" String
-             | ":if" "!"? Ident Item* (":else" Item*)? ":end"
+             | "@load" String
+             | "@if" "!"? Ident Item* ("@else" Item*)? "@end"
 ```
 
 * 字符串采用双引号 `"..."`，避免与 BF 原语 `<`、`>` 冲突。
@@ -76,27 +76,27 @@ $$
 \frac{\langle R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta,\; \mathcal{L}' \rangle}{\langle D \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle D \cdot \Delta,\; \mathcal{L}' \rangle} \;(\text{PP-Def})
 $$
 
-*(规则 `PP-Load-*` 中，$s$ 为 `:load` 后的字符串路径，$q = \text{canon}(p, s)$ 为相对于目录 $p$ 解析并规范化后的绝对路径；$\text{dir}(q)$ 取文件 $q$ 所在目录，$\text{parse}(q)$ 读取并解析文件 $q$ 的顶层项。)*
+*(规则 `PP-Load-*` 中，$s$ 为 `@load` 后的字符串路径，$q = \text{canon}(p, s)$ 为相对于目录 $p$ 解析并规范化后的绝对路径；$\text{dir}(q)$ 取文件 $q$ 所在目录，$\text{parse}(q)$ 读取并解析文件 $q$ 的顶层项。)*
 
 $$
-\frac{q = \text{canon}(p, s) \qquad q \in \mathcal{L} \qquad \langle R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta,\; \mathcal{L}' \rangle}{\langle (\text{:load } s) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta,\; \mathcal{L}' \rangle} \;(\text{PP-Load-Skip})
-$$
-
-$$
-\frac{q = \text{canon}(p, s) \qquad q \notin \mathcal{L} \qquad \langle \text{parse}(q),\; \text{dir}(q),\; \mathcal{L} \cup \{q\} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{:load } s) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-Load-Exec})
-$$
-
-*(规则 `PP-If-*` 中，$c$ 为条件项 `F` 或 `!F`，$T$ 为条件成立时的分支体，$E$ 为 `:else` 分支体（省略 `:else` 时视为 $E = \varepsilon$）。判定函数 $\text{sat}(\Phi, F) \iff F \in \Phi$，$\text{sat}(\Phi, !F) \iff F \notin \Phi$。)*
-
-$$
-\frac{\text{sat}(\Phi, c) \qquad \langle T,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{:if } c \; T \; \{:else \; E\;\}) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-If-True})
+\frac{q = \text{canon}(p, s) \qquad q \in \mathcal{L} \qquad \langle R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta,\; \mathcal{L}' \rangle}{\langle (\text{@load } s) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta,\; \mathcal{L}' \rangle} \;(\text{PP-Load-Skip})
 $$
 
 $$
-\frac{\neg \text{sat}(\Phi, c) \qquad \langle E,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{:if } c \; T \; \{:else \; E\;\}) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-If-False})
+\frac{q = \text{canon}(p, s) \qquad q \notin \mathcal{L} \qquad \langle \text{parse}(q),\; \text{dir}(q),\; \mathcal{L} \cup \{q\} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{@load } s) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-Load-Exec})
 $$
 
-* **非空顶层输出约束**：单个被 `:load` 的子文件或 `:if` 分支允许展开为空（$\Delta_1 = \varepsilon$）；但**主文件彻底展开后**若最终输出 $\Delta = \varepsilon$（无任何顶层定义可用作求值根），预处理器必须直接报编译错误。
+*(规则 `PP-If-*` 中，$c$ 为条件项 `F` 或 `!F`，$T$ 为条件成立时的分支体，$E$ 为 `@else` 分支体（省略 `@else` 时视为 $E = \varepsilon$）。判定函数 $\text{sat}(\Phi, F) \iff F \in \Phi$，$\text{sat}(\Phi, !F) \iff F \notin \Phi$。)*
+
+$$
+\frac{\text{sat}(\Phi, c) \qquad \langle T,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{@if } c \; T \; \{@else \; E\;\}) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-If-True})
+$$
+
+$$
+\frac{\neg \text{sat}(\Phi, c) \qquad \langle E,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1,\; \mathcal{L}_1 \rangle \qquad \langle R,\; p,\; \mathcal{L}_1 \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_2,\; \mathcal{L}_2 \rangle}{\langle (\text{@if } c \; T \; \{@else \; E\;\}) \cdot R,\; p,\; \mathcal{L} \rangle \Downarrow_{\text{pp}}^{\Phi} \langle \Delta_1 \mathbin{\Vert} \Delta_2,\; \mathcal{L}_2 \rangle} \;(\text{PP-If-False})
+$$
+
+* **非空顶层输出约束**：单个被 `@load` 的子文件或 `@if` 分支允许展开为空（$\Delta_1 = \varepsilon$）；但**主文件彻底展开后**若最终输出 $\Delta = \varepsilon$（无任何顶层定义可用作求值根），预处理器必须直接报编译错误。
 
 ---
 
@@ -325,7 +325,7 @@ $$
 
 ## 9. 标准库 Intrinsic 特化（可选）
 
-为在不破坏核心极简 `ISZ` 语义的前提下消除高频纸带读取（`read`）与清零（`clear`）的 $Z$ 组合子循环开销，编译器可在 **`Elaborator` 的顶层定义录入阶段** 对标准库 `:load std` 中的固定定义体执行极简的表项级匹配与替换：
+为在不破坏核心极简 `ISZ` 语义的前提下消除高频纸带读取（`read`）与清零（`clear`）的 $Z$ 组合子循环开销，编译器可在 **`Elaborator` 的顶层定义录入阶段** 对标准库 `@load std` 中的固定定义体执行极简的表项级匹配与替换：
 
 1. **执行位置**：属于 `Elaborator`。
 
