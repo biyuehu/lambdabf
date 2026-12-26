@@ -60,6 +60,8 @@ LbfToken lbf_lexer_next(LbfLexer *l) {
   char c = advance(l);
 
   switch (c) {
+  case '\\':
+    return make_token(l, LBF_TOK_LAM, start, line);
   case '+':
     return make_token(l, LBF_TOK_PLUS, start, line);
   case '-':
@@ -76,8 +78,6 @@ LbfToken lbf_lexer_next(LbfLexer *l) {
     return make_token(l, LBF_TOK_QUESTION, start, line);
   case '!':
     return make_token(l, LBF_TOK_BANG, start, line);
-  case '\\':
-    return make_token(l, LBF_TOK_LAM, start, line);
   case '=':
     return make_token(l, LBF_TOK_EQUAL, start, line);
   case '(':
@@ -97,6 +97,22 @@ LbfToken lbf_lexer_next(LbfLexer *l) {
       return make_token(l, LBF_TOK_END, start, line);
     return make_token(l, LBF_TOK_ERROR, start, line);
   }
-    /* case: todo... */
+  case '"': {
+    while (l->pos < l->len && peek(l) != '\n' && peek(l) != '"')
+      advance(l);
+    if (peek(l) == '"') {
+      auto tok = make_token(l, LBF_TOK_STRING, start + 1, line);
+      advance(l);
+      return tok;
+    }
+    return make_token(l, LBF_TOK_ERROR, start, line);
+  }
+  default: {
+    if (is_ident_char(c)) {
+      scan_ident_chars(l);
+      return make_token(l, LBF_TOK_IDENT, start, line);
+    }
+    return make_token(l, LBF_TOK_ERROR, start, line);
+  }
   }
 }

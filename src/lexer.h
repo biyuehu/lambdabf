@@ -7,8 +7,8 @@ typedef enum : uint8_t {
   LBF_TOK_LAM,
   LBF_TOK_PLUS,
   LBF_TOK_MINUS,
-  LBF_TOK_LT,
   LBF_TOK_GT,
+  LBF_TOK_LT,
   LBF_TOK_DOT,
   LBF_TOK_COMMA,
   LBF_TOK_QUESTION,
@@ -20,7 +20,6 @@ typedef enum : uint8_t {
   LBF_TOK_STRING,
   LBF_TOK_IF,
   LBF_TOK_ELSE,
-  LBF_TOK_NOT,
   LBF_TOK_END,
   LBF_TOK_EOF,
   LBF_TOK_ERROR
@@ -38,3 +37,7 @@ typedef struct {
   size_t pos;
   size_t line;
 } LbfLexer;
+
+LbfLexer lbf_lexer_init(const char *src, size_t len);
+
+LbfToken lbf_lexer_next(LbfLexer *l);
