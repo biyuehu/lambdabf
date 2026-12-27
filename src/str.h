@@ -19,7 +19,3 @@ static inline bool str_eq_cstr(Str a, const char *b) {
 }
 
 static inline bool str_is_empty(Str a) { return a.len == 0; }
-
-LbfLexer lbf_lexer_init(const char *src, size_t len);
-
-LbfToken lbf_lexer_next(LbfLexer *l);

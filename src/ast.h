@@ -14,14 +14,14 @@ typedef enum : uint8_t {
   LBF_PRIM_INTRINSIC_CLEAR,
 } LbfPrim;
 
-typedef struct LbfExpr LbfExpr;
-
 typedef enum : uint8_t {
   LBF_EXPR_IDENT,
   LBF_EXPR_PRIM,
   LBF_EXPR_LAM,
   LBF_EXPR_APP,
 } LbfExprTag;
+
+typedef struct LbfExpr LbfExpr;
 
 struct LbfExpr {
   LbfExprTag tag;
@@ -34,17 +34,12 @@ struct LbfExpr {
     } lam;
     struct {
       LbfExpr *fn;
-      LbfExpr *expr;
+      LbfExpr *arg;
     } app;
   };
 };
 
-typedef struct {
-  Str name;
-  LbfExpr expr;
-} LbfDef;
-
-typedef struct LbfItem LbfItem;
+/* typedef struct LbfItem LbfItem;
 
 typedef struct {
   LbfItem *data;
@@ -55,9 +50,9 @@ typedef enum : uint8_t {
   LBF_ITEM_DEF,
   LBF_ITEM_LOAD,
   LBF_ITEM_IF,
-} LbfItemTag;
+} LbfItemTag; */
 
-struct LbfItem {
+/* struct LbfItem {
   LbfItemTag tag;
   union {
     LbfDef def;
@@ -69,9 +64,26 @@ struct LbfItem {
       LbfItemSlice else_b;
     } branch;
   };
-};
+}; */
 
-typedef struct {
+/* typedef struct {
   LbfItem x;
   LbfItemSlice xs;
+} LbfProgram; */
+
+// typedef struct LbfDef LbfDef;
+
+typedef struct {
+  Str name;
+  LbfExpr *expr;
+} LbfDef;
+
+typedef struct {
+  LbfDef *data;
+  size_t len;
+} LbfDefSlice;
+
+typedef struct {
+  LbfDef data;
+  LbfDefSlice datas;
 } LbfProgram;

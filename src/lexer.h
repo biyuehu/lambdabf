@@ -4,7 +4,7 @@
 
 typedef enum : uint8_t {
   LBF_TOK_IDENT,
-  LBF_TOK_LAM,
+  LBF_TOK_BACKSLASH,
   LBF_TOK_PLUS,
   LBF_TOK_MINUS,
   LBF_TOK_GT,

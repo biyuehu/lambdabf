@@ -61,7 +61,7 @@ LbfToken lbf_lexer_next(LbfLexer *l) {
 
   switch (c) {
   case '\\':
-    return make_token(l, LBF_TOK_LAM, start, line);
+    return make_token(l, LBF_TOK_BACKSLASH, start, line);
   case '+':
     return make_token(l, LBF_TOK_PLUS, start, line);
   case '-':
