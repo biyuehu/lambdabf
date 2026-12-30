@@ -66,51 +66,10 @@ static size_t find_expr_end_line(const LbfParser *p, size_t def_line) {
 }
 
 static void advance(LbfParser *p) {
-  p->cur = /* p->next;
-  p->next = */
-      lbf_lexer_next(&p->lexer);
+  p->cur = lbf_lexer_next(&p->lexer);
   if (p->cur.tag == LBF_TOK_ERROR)
     error_at(p, p->cur, "Lexer error: invalid token");
 }
-
-/* static LbfItem parse_item(LbfParser *p) {
-  auto tok = p->cur;
-  advance(p);
-  if (tok.tag == LBF_TOK_LOAD) {
-    if (p->cur.tag == LBF_TOK_STRING) {
-      Str path = p->cur.lexeme;
-      advance(p);
-      return (LbfItem){.tag = LBF_ITEM_LOAD, .path = path};
-    }
-    error_at(p, p->cur, "expected a string");
-    return (LbfItem){0};
-  }
-  if (tok.tag == LBF_TOK_IF) {
-    bool not = false;
-    if (p->cur.tag == LBF_TOK_BANG) {
-      advance(p);
-      not = true;
-    }
-    if (p->cur.tag == LBF_TOK_IDENT) {
-      LbfItemSlice item = parse_items(p);
-    }
-    error_at(p, p->cur, "expected a \"@else\" or \"@end\"");
-  }
-  if (tok.tag == LBF_TOK_IDENT) {
-  }
-  error_at(p, tok, "expected a declaration");
-  return (LbfItem){0};
-}
-
-static LbfItemSlice parse_items(LbfParser *p) {
-  LbfItemSlice items = {0};
-  LbfItem item = parse_item(p);
-  while (p->err_line == 0 && p->cur.tag != LBF_TOK_EOF) {
-    items.data[items.len++] = item;
-    item = parse_item(p);
-  }
-  return items;
-} */
 
 static bool is_prim_atom(const LbfTokenTag t) {
   return t >= LBF_TOK_PLUS && t <= LBF_TOK_QUESTION;
@@ -192,7 +151,6 @@ static LbfExpr *parse_atom(LbfParser *p, size_t end_line) {
     if (p->err_msg == nullptr)
       error_at(p, p->cur, "Lexer error: invalid token");
     return nullptr;
-
   default: {
     error_at(p, p->cur, "unexpected token");
     return nullptr;

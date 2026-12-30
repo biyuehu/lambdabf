@@ -39,40 +39,6 @@ struct LbfExpr {
   };
 };
 
-/* typedef struct LbfItem LbfItem;
-
-typedef struct {
-  LbfItem *data;
-  size_t len;
-} LbfItemSlice;
-
-typedef enum : uint8_t {
-  LBF_ITEM_DEF,
-  LBF_ITEM_LOAD,
-  LBF_ITEM_IF,
-} LbfItemTag; */
-
-/* struct LbfItem {
-  LbfItemTag tag;
-  union {
-    LbfDef def;
-    Str path;
-    struct {
-      Str ident;
-      bool isnot;
-      LbfItemSlice then_b;
-      LbfItemSlice else_b;
-    } branch;
-  };
-}; */
-
-/* typedef struct {
-  LbfItem x;
-  LbfItemSlice xs;
-} LbfProgram; */
-
-// typedef struct LbfDef LbfDef;
-
 typedef struct {
   Str name;
   LbfExpr *expr;

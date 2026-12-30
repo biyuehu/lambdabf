@@ -76,37 +76,12 @@ LbfToken lbf_lexer_next(LbfLexer *l) {
     return make_token(l, LBF_TOK_COMMA, start, line);
   case '?':
     return make_token(l, LBF_TOK_QUESTION, start, line);
-  case '!':
-    return make_token(l, LBF_TOK_BANG, start, line);
   case '=':
     return make_token(l, LBF_TOK_EQUAL, start, line);
   case '(':
     return make_token(l, LBF_TOK_LPAREN, start, line);
   case ')':
     return make_token(l, LBF_TOK_RPAREN, start, line);
-  case '@': {
-    scan_ident_chars(l);
-    Str ident = (Str){.ptr = l->src + start, .len = l->pos - start};
-    if (str_eq_cstr(ident, "@load"))
-      return make_token(l, LBF_TOK_LOAD, start, line);
-    if (str_eq_cstr(ident, "@if"))
-      return make_token(l, LBF_TOK_IF, start, line);
-    if (str_eq_cstr(ident, "@else"))
-      return make_token(l, LBF_TOK_ELSE, start, line);
-    if (str_eq_cstr(ident, "@end"))
-      return make_token(l, LBF_TOK_END, start, line);
-    return make_token(l, LBF_TOK_ERROR, start, line);
-  }
-  case '"': {
-    while (l->pos < l->len && peek(l) != '\n' && peek(l) != '"')
-      advance(l);
-    if (peek(l) == '"') {
-      auto tok = make_token(l, LBF_TOK_STRING, start + 1, line);
-      advance(l);
-      return tok;
-    }
-    return make_token(l, LBF_TOK_ERROR, start, line);
-  }
   default: {
     if (is_ident_char(c)) {
       scan_ident_chars(l);
