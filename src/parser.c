@@ -282,28 +282,28 @@ LbfParserResult lbf_parse_program(const char *src, size_t len, Arena *arena) {
     auto def = parse_def(&p);
     if (p.err_msg != nullptr) {
       def_vec_free(&defs);
-      return (LbfParserResult){.tag = LBF_PARSER_RESULT_ERR,
-                               .error = {.err_line = p.err_line,
-                                         .err_lexeme = p.err_lexeme,
-                                         .err_msg = p.err_msg}};
+      return (LbfParserResult){.ok = false,
+                               .err = {.err_line = p.err_line,
+                                       .err_lexeme = p.err_lexeme,
+                                       .err_msg = p.err_msg}};
     }
     def_vec_push(&defs, def);
   }
   if (defs.len == 0) {
     def_vec_free(&defs);
     return (LbfParserResult){
-        .tag = LBF_PARSER_RESULT_ERR,
-        .error = {.err_line = 1,
-                  .err_lexeme = STR_LIT(""),
-                  .err_msg = "expected at least one definition"}};
+        .ok = false,
+        .err = {.err_line = 1,
+                .err_lexeme = STR_LIT(""),
+                .err_msg = "expected at least one definition"}};
   }
   LbfDef *arr = arena_alloc(arena, defs.len * sizeof(LbfDef));
   memcpy(arr, defs.data, defs.len * sizeof(LbfDef));
   size_t total = defs.len;
   def_vec_free(&defs);
   return (LbfParserResult){
-      .tag = LBF_PARSER_RESULT_OK,
-      .value = (LbfProgram){
+      .ok = true,
+      .program = (LbfProgram){
           .data = arr[0],
           .datas = (LbfDefSlice){.data = arr + 1, .len = total - 1}}};
 }

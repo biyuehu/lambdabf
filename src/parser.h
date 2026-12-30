@@ -14,13 +14,13 @@ typedef struct {
 } LbfParser;
 
 typedef struct {
-  enum { LBF_PARSER_RESULT_OK, LBF_PARSER_RESULT_ERR } tag;
+  bool ok;
   union {
-    LbfProgram value;
+    LbfProgram program;
     struct {
       size_t err_line;
       Str err_lexeme;
       const char *err_msg;
-    } error;
+    } err;
   };
 } LbfParserResult;
