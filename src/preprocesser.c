@@ -10,13 +10,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-  bool parent_active;
-  bool branch_taken;
-  bool cur_active;
-  bool seen_else;
-} CondFrame;
-
 typedef enum : uint8_t {
   BRANCH_EMPTY,
   BRANCH_PLACEHOLDER,
@@ -30,7 +23,6 @@ typedef struct {
   Str *loaded;
   size_t loaded_len;
   size_t loaded_cap;
-  CondFrame *cond;
   size_t cond_len;
   size_t cond_cap;
   char *out;
