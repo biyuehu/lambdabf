@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lambda-BF",
+  "scopeName": "source.lambdabf",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#directive" },
+    { "include": "#definition" },
+    { "include": "#expression" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.lambdabf"
+    },
+    "directive": {
+      "patterns": [
+        {
+          "match": "^\\s*(@load)\\s+(\"[^\"]*\")(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.load.lambdabf" },
+            "2": { "name": "string.quoted.double.lambdabf" },
+            "3": {
+              "patterns": [
+                {
+                  "match": "\\S+",
+                  "name": "invalid.illegal.unexpected-token.lambdabf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s*(@load)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.load.lambdabf" },
+            "2": { "name": "invalid.illegal.directive-argument.lambdabf" }
+          }
+        },
+        {
+          "match": "^\\s*(@if)\\s+(!)?([0-9a-zA-Z&^*/:`_~]+)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.if.lambdabf" },
+            "2": { "name": "keyword.operator.logical.not.lambdabf" },
+            "3": { "name": "constant.other.flag.lambdabf" },
+            "4": {
+              "patterns": [
+                {
+                  "match": "\\S+",
+                  "name": "invalid.illegal.unexpected-token.lambdabf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s*(@if)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.if.lambdabf" },
+            "2": { "name": "invalid.illegal.directive-argument.lambdabf" }
+          }
+        },
+        {
+          "match": "^\\s*(@else|@end)\\b(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.lambdabf" },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\S+",
+                  "name": "invalid.illegal.unexpected-token.lambdabf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s*(@\\S*)",
+          "name": "invalid.illegal.directive.lambdabf"
+        }
+      ]
+    },
+    "definition": {
+      "begin": "^(\\s*)([0-9a-zA-Z&^*/:`_~]+)(?=(?:\\s+[0-9a-zA-Z&^*/:`_~]+)*\\s*=)",
+      "beginCaptures": {
+        "2": { "name": "entity.name.function.lambdabf" }
+      },
+      "end": "(=)",
+      "endCaptures": {
+        "1": { "name": "keyword.operator.assignment.lambdabf" }
+      },
+      "patterns": [
+        { "include": "#comment" },
+        {
+          "match": "[0-9a-zA-Z&^*/:`_~]+",
+          "name": "variable.parameter.lambdabf"
+        },
+        { "include": "#invalid" }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#lambda" },
+        { "include": "#unit" },
+        { "include": "#primitive" },
+        { "include": "#paren" },
+        { "include": "#identifier" },
+        { "include": "#invalid" }
+      ]
+    },
+    "lambda": {
+      "patterns": [
+        {
+          "match": "(\\\\)\\s*([0-9a-zA-Z&^*/:`_~]+)\\s*(\\.)",
+          "captures": {
+            "1": { "name": "keyword.operator.lambda.lambdabf" },
+            "2": { "name": "variable.parameter.lambdabf" },
+            "3": { "name": "punctuation.separator.lambda.lambdabf" }
+          }
+        },
+        {
+          "match": "\\\\",
+          "name": "keyword.operator.lambda.lambdabf"
+        }
+      ]
+    },
+    "unit": {
+      "match": "\\(\\s*\\)",
+      "name": "constant.language.unit.lambdabf"
+    },
+    "primitive": {
+      "match": "[+\\-><.,?]",
+      "name": "support.function.primitive.lambdabf"
+    },
+    "paren": {
+      "match": "[()]",
+      "name": "punctuation.paren.lambdabf"
+    },
+    "identifier": {
+      "match": "[0-9a-zA-Z&^*/:`_~]+",
+      "name": "variable.other.lambdabf"
+    },
+    "invalid": {
+      "match": "\\S",
+      "name": "invalid.illegal.lambdabf"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Lambda-BF syntax highlighting sample
+
+@load "std.lbf"
+
+@if DEBUG
+  debug_flag = \x. x
+@else
+  debug_flag = ()
+@end
+
+@if !RELEASE
+  trace = \_. . ()
+@end
+
+# Curried definitions & combinators
+id x = x
+const a b = a
+seq a b = b
+k&1~_:`* = \x. \y. x const
+
+# Lambda separator `.` vs BF output primitive `.`
+emit_twice = \x. (. ()) (. ())
+
+# Multi-line definition
+inc_and_emit =
+  (+ ())
+  (> ())
+  (- ())
+  (< ())
+  (, ())
+  (? ())
+  (. ())
+
+# Final evaluation root
+main = emit_twice ()

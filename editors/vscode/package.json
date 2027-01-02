@@ -1,0 +1,50 @@
+{
+  "name": "lambdabf",
+  "displayName": "Lambda-BF",
+  "description": "Syntax highlighting and language configuration for Lambda-BF (.lbf).",
+  "version": "0.1.0",
+  "publisher": "hotaru",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "lambdabf",
+    "lbf",
+    "lambda calculus",
+    "brainfuck",
+    "syntax highlighting"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lambdabf",
+        "aliases": [
+          "Lambda-BF",
+          "lambdabf",
+          "lbf"
+        ],
+        "extensions": [
+          ".lbf"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lambdabf",
+        "scopeName": "source.lambdabf",
+        "path": "./syntaxes/lambdabf.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[lambdabf]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}
