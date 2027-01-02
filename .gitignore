@@ -17,4 +17,5 @@ _.log
 .idea
 .DS_Store
 *.exe
-.vscode
+.vscode/*
+!.vscode/launch.json
