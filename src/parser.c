@@ -45,7 +45,7 @@ static LbfExpr *alloc_unit(LbfParser *p) {
                                  .lam = {.param = STR_LIT("x"), .body = body}});
 }
 
-static void error_at(LbfParser *p, LbfToken tok, const char *msg) {
+static void error(LbfParser *p, LbfToken tok, const char *msg) {
   if (p->err_msg != nullptr)
     return;
   p->err_line = tok.line;
@@ -68,7 +68,7 @@ static size_t find_expr_end_line(const LbfParser *p, size_t def_line) {
 static void advance(LbfParser *p) {
   p->cur = lbf_lexer_next(&p->lexer);
   if (p->cur.tag == LBF_TOK_ERROR)
-    error_at(p, p->cur, "Lexer error: invalid token");
+    error(p, p->cur, "Lexer error: invalid token");
 }
 
 static bool is_prim_atom(const LbfTokenTag t) {
@@ -115,13 +115,13 @@ static LbfExpr *parse_atom(LbfParser *p, size_t end_line) {
   case LBF_TOK_BACKSLASH: {
     advance(p);
     if (p->cur.tag != LBF_TOK_IDENT || p->cur.line > end_line) {
-      error_at(p, p->cur, "expected an identifier");
+      error(p, p->cur, "expected an identifier");
       return nullptr;
     }
     auto param = p->cur.lexeme;
     advance(p);
     if (p->cur.tag != LBF_TOK_DOT || p->cur.line > end_line) {
-      error_at(p, p->cur, "expected \".\"");
+      error(p, p->cur, "expected \".\"");
       return nullptr;
     }
     advance(p);
@@ -141,7 +141,7 @@ static LbfExpr *parse_atom(LbfParser *p, size_t end_line) {
     if (p->err_msg != nullptr)
       return nullptr;
     if (p->cur.tag != LBF_TOK_RPAREN || p->cur.line > end_line) {
-      error_at(p, p->cur, "expected \")\"");
+      error(p, p->cur, "expected \")\"");
       return nullptr;
     }
     advance(p);
@@ -149,10 +149,10 @@ static LbfExpr *parse_atom(LbfParser *p, size_t end_line) {
   }
   case LBF_TOK_ERROR:
     if (p->err_msg == nullptr)
-      error_at(p, p->cur, "Lexer error: invalid token");
+      error(p, p->cur, "Lexer error: invalid token");
     return nullptr;
   default: {
-    error_at(p, p->cur, "unexpected token");
+    error(p, p->cur, "unexpected token");
     return nullptr;
   }
   }
@@ -160,7 +160,7 @@ static LbfExpr *parse_atom(LbfParser *p, size_t end_line) {
 
 static LbfExpr *parse_expr(LbfParser *p, size_t end_line) {
   if (p->cur.line > end_line || p->cur.tag == LBF_TOK_EOF) {
-    error_at(p, p->cur, "expected an expression");
+    error(p, p->cur, "expected an expression");
     return nullptr;
   }
 
@@ -181,7 +181,7 @@ static LbfExpr *parse_expr(LbfParser *p, size_t end_line) {
 static LbfExpr *parse_def_rhs(LbfParser *p, size_t def_line) {
   auto needeq = "expected an identifier or \"=\"";
   if (p->cur.line != def_line) {
-    error_at(p, p->cur, needeq);
+    error(p, p->cur, needeq);
     return nullptr;
   }
   if (p->cur.tag == LBF_TOK_IDENT) {
@@ -194,7 +194,7 @@ static LbfExpr *parse_def_rhs(LbfParser *p, size_t def_line) {
                                    .lam = {.body = body, .param = param}});
   }
   if (p->cur.tag != LBF_TOK_EQUAL) {
-    error_at(p, p->cur, needeq);
+    error(p, p->cur, needeq);
     return nullptr;
   }
   advance(p);
@@ -203,7 +203,7 @@ static LbfExpr *parse_def_rhs(LbfParser *p, size_t def_line) {
   if (p->err_msg != nullptr)
     return nullptr;
   if (p->cur.tag != LBF_TOK_EOF && p->cur.line <= end_line) {
-    error_at(p, p->cur, "unexpected token");
+    error(p, p->cur, "unexpected token");
     return nullptr;
   }
   return expr;
@@ -211,7 +211,7 @@ static LbfExpr *parse_def_rhs(LbfParser *p, size_t def_line) {
 
 static LbfDef parse_def(LbfParser *p) {
   if (p->cur.tag != LBF_TOK_IDENT) {
-    error_at(p, p->cur, "expected an identifier");
+    error(p, p->cur, "expected an identifier");
     return (LbfDef){};
   }
   auto name = p->cur.lexeme;
