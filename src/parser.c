@@ -29,7 +29,7 @@ static void def_vec_push(LbfDefVec *v, LbfDef item) {
 
 static void def_vec_free(LbfDefVec *v) {
   free(v->data);
-  *v = (LbfDefVec){0};
+  *v = (LbfDefVec){};
 }
 
 static LbfExpr *alloc_expr(LbfParser *p, LbfExpr val) {
@@ -212,14 +212,14 @@ static LbfExpr *parse_def_rhs(LbfParser *p, size_t def_line) {
 static LbfDef parse_def(LbfParser *p) {
   if (p->cur.tag != LBF_TOK_IDENT) {
     error_at(p, p->cur, "expected an identifier");
-    return (LbfDef){0};
+    return (LbfDef){};
   }
   auto name = p->cur.lexeme;
   auto def_line = p->cur.line;
   advance(p);
   auto expr = parse_def_rhs(p, def_line);
   if (p->err_msg != nullptr)
-    return (LbfDef){0};
+    return (LbfDef){};
   return (LbfDef){.name = name, .expr = expr};
 }
 
@@ -233,7 +233,7 @@ static LbfParser parser_init(const char *src, size_t len, Arena *arena) {
 
 LbfParserResult lbf_parse_program(const char *src, size_t len, Arena *arena) {
   auto p = parser_init(src, len, arena);
-  LbfDefVec defs = {0};
+  LbfDefVec defs = {};
   for (;;) {
     if (p.cur.tag == LBF_TOK_EOF)
       break;

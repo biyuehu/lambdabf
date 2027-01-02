@@ -49,7 +49,7 @@ static Str resolve_path(Str base_dir, Str rel_path, Arena *arena) {
   size_t join_len = is_abs ? rel_path.len : base_dir.len + 1 + rel_path.len;
   char *joined = malloc(join_len + 1);
   if (joined == nullptr)
-    return (Str){0};
+    return (Str){};
 
   if (is_abs) {
     memcpy(joined, rel_path.ptr, rel_path.len);
@@ -67,7 +67,7 @@ static Str resolve_path(Str base_dir, Str rel_path, Arena *arena) {
 #endif
   free(joined);
   if (abs == nullptr)
-    return (Str){0};
+    return (Str){};
 
   size_t len = strlen(abs);
   char *copy = arena_alloc(arena, len + 1);
